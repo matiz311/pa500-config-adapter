@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!-- Esempio scritto da zero per i test; nessuna topologia o configurazione cliente.
+     Tutti gli indirizzi appartengono ai blocchi di documentazione RFC 5737. -->
+<config version="10.2.0" urldb="paloaltonetworks" detail-version="10.2.16">
+  <devices>
+    <entry name="localhost.localdomain">
+      <network>
+        <interface><ethernet>
+          <entry name="ethernet1/1"><layer3><ip><entry name="203.0.113.2/29"/></ip></layer3></entry>
+          <entry name="ethernet1/2"><layer3><ip><entry name="192.0.2.1/24"/></ip></layer3></entry>
+        </ethernet></interface>
+        <virtual-router>
+          <entry name="vr_test">
+            <interface><member>ethernet1/1</member><member>ethernet1/2</member></interface>
+            <routing-table><ip><static-route>
+              <entry name="default"><destination>0.0.0.0/0</destination><nexthop><ip-address>203.0.113.1</ip-address></nexthop><interface>ethernet1/1</interface><metric>10</metric><route-table><unicast/></route-table></entry>
+              <entry name="rotta laboratorio"><destination>198.51.100.128/25</destination><interface>ethernet1/2</interface><metric>20</metric><route-table><unicast/></route-table></entry>
+              <entry name="rotta_next_hop"><destination>198.51.100.0/25</destination><nexthop><ip-address>192.0.2.254</ip-address></nexthop><metric>30</metric></entry>
+            </static-route></ip></routing-table>
+            <admin-dists><static>10</static><ospf-int>30</ospf-int><ospf-ext>110</ospf-ext><ibgp>200</ibgp><ebgp>20</ebgp><rip>120</rip></admin-dists>
+            <protocol><bgp><enable>no</enable></bgp><ospf><enable>no</enable></ospf><rip><enable>no</enable></rip><ospfv3><enable>no</enable></ospfv3></protocol>
+          </entry>
+        </virtual-router>
+        <ike><gateway>
+          <entry name="vpn_test_a"><protocol><ikev1><ike-crypto-profile>default</ike-crypto-profile></ikev1></protocol></entry>
+          <entry name="vpn_test_b"><protocol><ikev1><ike-crypto-profile>default</ike-crypto-profile></ikev1></protocol></entry>
+          <entry name="vpn_test_c"><protocol><ikev1><ike-crypto-profile>default</ike-crypto-profile></ikev1></protocol></entry>
+          <entry name="vpn_test_d"><protocol><version>ikev2-preferred</version></protocol></entry>
+        </gateway></ike>
+      </network>
+      <vsys><entry name="vsys1"><import><network><interface><member>ethernet1/1</member><member>ethernet1/2</member></interface></network></import></entry></vsys>
+    </entry>
+  </devices>
+</config>
