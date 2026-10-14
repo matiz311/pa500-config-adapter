@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- Risultato atteso scritto a mano per l'esempio sintetico prima-10.2.xml.
+     La rotta_extra simula un'aggiunta fuori dalla conversione. Nessun dato cliente. -->
+<config version="12.1.0" urldb="paloaltonetworks" detail-version="12.1.7">
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig><setting><advance-routing>yes</advance-routing></setting></deviceconfig>
+      <network>
+        <interface><ethernet>
+          <entry name="ethernet1/1"><layer3><ip><entry name="203.0.113.2/29"/></ip></layer3></entry>
+          <entry name="ethernet1/2"><layer3><ip><entry name="192.0.2.1/24"/></ip></layer3></entry>
+        </ethernet></interface>
+        <logical-router>
+          <entry name="vr_test"><vrf><entry name="default">
+            <interface><member>ethernet1/1</member><member>ethernet1/2</member></interface>
+            <routing-table><ip><static-route>
+              <entry name="default"><destination>0.0.0.0/0</destination><nexthop><ip-address>203.0.113.1</ip-address></nexthop><interface>ethernet1/1</interface><metric>10</metric><bfd><profile>None</profile></bfd></entry>
+              <entry name="rotta_laboratorio"><destination>198.51.100.128/25</destination><interface>ethernet1/2</interface><metric>20</metric><bfd><profile>None</profile></bfd></entry>
+              <entry name="rotta_next_hop"><destination>198.51.100.0/25</destination><nexthop><ip-address>192.0.2.254</ip-address></nexthop><metric>30</metric><bfd><profile>None</profile></bfd></entry>
+              <entry name="rotta_extra"><destination>192.0.2.128/25</destination><nexthop><ip-address>192.0.2.254</ip-address></nexthop><metric>40</metric><bfd><profile>None</profile></bfd></entry>
+            </static-route></ip></routing-table>
+            <admin-dists><static>10</static><ospf-intra>110</ospf-intra><ospf-inter>110</ospf-inter><bgp-internal>200</bgp-internal><bgp-external>20</bgp-external><rip>120</rip></admin-dists>
+            <bgp><enable>no</enable></bgp><ospf><enable>no</enable></ospf><ospfv3><enable>no</enable></ospfv3><rip><enable>no</enable></rip><multicast><enable>no</enable></multicast>
+          </entry></vrf></entry>
+        </logical-router>
+        <ike><gateway>
+          <entry name="vpn_test_a"><protocol><ikev1><ike-crypto-profile>default</ike-crypto-profile></ikev1><version>ikev1</version></protocol></entry>
+          <entry name="vpn_test_b"><protocol><ikev1><ike-crypto-profile>default</ike-crypto-profile></ikev1><version>ikev1</version></protocol></entry>
+          <entry name="vpn_test_c"><protocol><ikev1><ike-crypto-profile>default</ike-crypto-profile></ikev1><version>ikev1</version></protocol></entry>
+          <entry name="vpn_test_d"><protocol><version>ikev2-preferred</version></protocol></entry>
+        </gateway></ike>
+      </network>
+      <vsys><entry name="vsys1"><import><network><interface><member>ethernet1/1</member><member>ethernet1/2</member></interface></network></import></entry></vsys>
+    </entry>
+  </devices>
+</config>
