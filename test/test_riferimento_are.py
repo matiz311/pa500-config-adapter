@@ -1,4 +1,4 @@
-"""Riferimento: config con la struttura di un PA-550 in produzione con Advanced Routing.
+"""Riferimento sintetico PA-550 con Advanced Routing.
 
 1. Convertita per PA-550 deve passare senza errori né attività manuali e restare identica
    nelle sezioni di rete, routing, HA e vsys: lo strumento non deve toccare una config valida.
