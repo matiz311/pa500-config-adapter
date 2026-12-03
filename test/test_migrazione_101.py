@@ -1,16 +1,7 @@
-"""Migrazione reale 10.1 -> 12.1 su PA-540, riprodotta con dati sintetici.
+"""Casi sintetici di compatibilità 10.1 -> 12.1.
 
-Dal confronto tra l'uscita dello strumento e la config estratta dal PA-540 dopo il commit:
-- i profili URL Filtering della 10.1 hanno `mlav-engine-urlbased-enabled` (Inline ML), che dalla
-  10.2 non esiste: PAN-OS lo sostituisce con `local-inline-cat`/`cloud-inline-cat`;
-- due regole deny usavano le EDL predefinite `panw-*`, che su un PA-500 appena inizializzato non
-  esistono finché non si installano i contenuti: il commit fallisce e le regole erano state tolte.
-
-Dal confronto tra la config del secondo nodo HA preparata a mano e quella generata dallo strumento:
-- la config generata, caricata e salvata come candidate, porta i marcatori delle modifiche non
-  committate (`admin`, `dirtyId`, `time`, nodi `deleted`);
-- il caricamento completo sostituisce `mgt-config` e toglie l'account di sistema `__telemetryuser`
-  e la complessità minima delle password che il PA-540 aveva.
+Copre Inline ML, EDL predefinite, marcatori candidate e conservazione di account di sistema
+e complessità delle password. Tutti i valori di prova sono inventati.
 """
 import pathlib
 import sys

@@ -30,7 +30,7 @@ PATH_ENTRY = ('<entry name="default"><destination-ip-group><entry name="Core"><d
               '<enabled>yes</enabled><failure-condition>any</failure-condition></entry></destination-ip-group><failure-condition>any</failure-condition></entry>')
 SRC_PATHMON = SRC.replace('<monitoring>', '<monitoring><path-monitoring><enabled>yes</enabled><path-group><virtual-router>' + PATH_ENTRY + '</virtual-router></path-group></path-monitoring>', 1)
 
-# struttura di un PA-550 già in produzione: deve passare senza errori e senza toccare l'HA
+# esempio sintetico PA-550: deve passare senza errori e senza toccare l'HA
 PA550 = (HERE / 'pa550-funzionante.xml').read_text()
 
 # HA1 e HA2 sulle porte dedicate di default: nella config manca <port>

@@ -63,4 +63,5 @@ jobs:
           python3 test/test_migrazione_101.py
           python3 test/test_schema_migrazione.py
           python3 test/test_anonimizza.py
+          python3 test/test_dati_pubblici.py
           python3 test/test_ui.py
