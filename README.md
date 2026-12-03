@@ -45,7 +45,7 @@ Policy BGP, route map e filtri complessi, OSPFv3, RIP e multicast non vengono co
 
 ## Limiti noti
 
-- La struttura ARE generata (logical router, static route, path group HA) coincide con quella di un PA-550 in produzione con PAN-OS 12.1.7, riprodotta in forma sintetica in `test/pa550-are-funzionante.xml`. I confronti con due migrazioni reali, 10.2.16 → 12.1 e 10.1 → 12.1, sono riprodotti con dati sintetici in `test/test_migrazione_102.py` e `test/test_migrazione_101.py`; prima del commit sul firewall resta comunque obbligatorio eseguire `validate full`.
+- La struttura ARE generata (logical router, static route, path group HA) è verificata con esempi sintetici e con lo schema XML del vendor. I test `test/test_migrazione_102.py`, `test/test_migrazione_101.py` e `test/test_schema_migrazione.py` coprono casi di compatibilità tra release; prima del commit sul firewall resta comunque obbligatorio eseguire `validate full`.
 - La numerazione `ethernet1/N` delle porte è dedotta dalla posizione sul pannello frontale descritta nella PA-500 Hardware Reference. Verificala con `show interface all`.
 - L'admin distance OSPF interna al default legacy 30 non viene portata: nell'ARE/PAN-OS 12.x resta il default 110. Con OSPF attivo il report segnala il cambio e richiede di verificare la preferenza delle route; eventuali valori espliciti non-default vengono preservati.
 - I limiti di capacità dei modelli (zone, regole, tunnel) non sono pubblicati in forma verificabile: la scheda «Conteggi» li fa inserire a mano.
@@ -63,10 +63,14 @@ src/style.css      stili
 src/fonts/         Barlow Semi Condensed per i titoli (SIL OFL 1.1), incorporato nella pagina da build.py
 src/template.html  scheletro della pagina
 build.py           assembla dist/pa500-adattatore.html
-tools/anonimizza.py  rende anonime config reali da usare come schema di migrazione
-test/schema/       schema anonimo di una migrazione reale (prima 10.2, dopo 12.1)
+tools/anonimizza.py  supporto per analisi locale; output da non pubblicare
+test/schema/       coppia sintetica scritta da zero (prima 10.2, dopo 12.1)
 test/              test in Chromium headless e config di prova sintetiche
 ```
+
+## Dati di prova e riservatezza
+
+Pubblicare solo casi minimi scritti da zero con nomi inventati, indirizzi di documentazione e segreti fittizi. Non aggiungere export clienti, neppure dopo sostituzione di nomi e indirizzi: possono conservare topologia e dettagli operativi. Gli esempi in `test/schema/` sono interamente sintetici; il controllo `test/test_dati_pubblici.py` ne verifica dimensioni, sezioni e valori ammessi. Le regole valgono anche per screenshot, issue e pull request.
 
 ## Sviluppo
 
@@ -77,12 +81,13 @@ python3 -m playwright install chromium
 python3 test/test_engine.py           # conversioni e validazione contro lo schema ARE
 python3 test/test_engine2.py          # regole personalizzate, errori di commit, casi limite
 python3 test/test_ha.py               # link HA: porte condivise, management, backup, subnet
-python3 test/test_riferimento_are.py   # una config con la struttura di un PA-550 in produzione resta invariata
+python3 test/test_riferimento_are.py   # una config sintetica ARE resta invariata
 python3 test/test_versioni.py         # adeguamento alla 12.1 in base alla versione della sorgente
-python3 test/test_migrazione_102.py   # migrazione reale 10.2.16 → 12.1 riprodotta con dati sintetici
-python3 test/test_migrazione_101.py   # migrazione reale 10.1 → 12.1 su PA-540: Inline ML ed EDL predefinite
-python3 test/test_schema_migrazione.py # schema anonimo di una migrazione reale: prima 10.2, dopo 12.1
-python3 test/test_anonimizza.py       # strumento di anonimizzazione
+python3 test/test_migrazione_102.py   # casi sintetici 10.2.16 → 12.1
+python3 test/test_migrazione_101.py   # casi sintetici 10.1 → 12.1: Inline ML ed EDL predefinite
+python3 test/test_schema_migrazione.py # coppia sintetica: prima 10.2, dopo 12.1
+python3 test/test_anonimizza.py       # strumento di anonimizzazione locale
+python3 test/test_dati_pubblici.py    # limiti e valori ammessi nei dati di prova pubblici
 python3 test/test_ui.py               # percorso completo nella pagina, mobile e tema scuro
 python3 test/perf.py                  # tempi su una config sintetica da circa 6 MB
 ```

@@ -1,9 +1,9 @@
-"""Migrazione reale 10.2.16 (PA-460) -> 12.1 (PA-550), riprodotta con dati sintetici.
+"""Casi sintetici di compatibilità 10.2.16 -> 12.1.
 
 Il virtual router legacy ha la forma dell'export 10.2: admin distance scritte anche ai default,
 protocolli spenti con le impostazioni di default, ECMP con il solo algoritmo, route con e senza
 next hop, `route-table/unicast`, un nome con uno spazio, IKE gateway senza versione.
-Il logical router atteso è quello che PAN-OS ha nel PA-550 dopo la migrazione.
+Il test dichiara esplicitamente le trasformazioni attese del logical router.
 """
 import pathlib
 import sys

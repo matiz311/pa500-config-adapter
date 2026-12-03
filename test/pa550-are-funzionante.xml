@@ -1,17 +1,7 @@
 <?xml version="1.0"?>
-<!-- Config sintetica con la struttura di un PA-550 in produzione con Advanced Routing (PAN-OS 12.1.7).
-     Solo la struttura è presa dal dispositivo reale: nomi, indirizzi e valori sono inventati
-     (RFC 5737 e reti private). Caratteristiche riprodotte:
-     - advance-routing esplicito a yes, nessun network/virtual-router
-     - logical router con VRF default, admin-dists esplicite con i default ARE (OSPF 110),
-       blocchi bgp/ospf/ospfv3/rip/multicast presenti ma disattivati, ECMP disattivato
-     - static route con bfd/profile None, route solo su interfaccia (senza nexthop)
-       e route solo con nexthop (senza interfaccia)
-     - path monitoring HA con path group logical-router e destination-ip-group
-     - HA1 su porta dati con IP, HA1 backup sulla management, HA2 su SFP con lacp,
-       HA2 backup nella stessa subnet di HA1
-     - aggregata LACP sulle SFP+ 15-16, sub-interfacce con DHCP server e relay
-     - vsys import con le sole interfacce (nessun router importato) -->
+<!-- Esempio sintetico ARE (PAN-OS 12.1.7), con nomi e indirizzi inventati.
+     Copre logical router, static route, protocolli spenti, path monitoring HA,
+     aggregata LACP, DHCP e import delle interfacce single-vsys. -->
 <config version="12.1.0" urldb="paloaltonetworks" detail-version="12.1.7">
   <devices>
     <entry name="localhost.localdomain">

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Anonimizza una o più config PAN-OS per usarle come schema di migrazione nei test.
+"""Pseudonimizza una o più config PAN-OS per analisi locale, senza pubblicarne l'output.
+
+La struttura e parte della numerazione restano quelle originali: non è una garanzia di
+anonimato. Non committare i file prodotti; ricostruire da zero casi sintetici per i test.
 
 Tiene la struttura (elementi, interfacce, numeri, valori degli enum) e sostituisce tutto ciò
 che identifica il cliente, in modo coerente tra i file: lo stesso oggetto, la stessa rete o lo
@@ -17,7 +20,7 @@ stesso testo diventano lo stesso valore anonimo in tutte le config passate insie
   Se il controllo fallisce, i file non vengono scritti.
 
 Uso:
-    python3 tools/anonimizza.py prima.xml dopo.xml --out test/schema --nomi prima-10.2.xml dopo-12.1.xml
+    python3 tools/anonimizza.py prima.xml dopo.xml --out /percorso/locale/fuori-repository
 """
 import argparse
 import ipaddress
