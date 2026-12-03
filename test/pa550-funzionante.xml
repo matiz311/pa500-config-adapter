@@ -1,7 +1,6 @@
 <?xml version="1.0"?>
-<!-- Config sintetica con la struttura di un PA-550 in produzione (PAN-OS 12.1.3):
-     nessun advance-routing esplicito, virtual-router vuoto, HA1 su porta dati, HA1 backup
-     sulla management, HA2 backup nella stessa /29 di HA1, aggregata LACP sulle SFP 13-14. -->
+<!-- Esempio sintetico PAN-OS 12.1.3 con advance-routing assente,
+     virtual-router vuoto, porte HA e aggregata LACP. Nomi e indirizzi inventati. -->
 <config urldb="paloaltonetworks" version="12.1.0" detail-version="12.1.3">
   <devices>
     <entry name="localhost.localdomain">

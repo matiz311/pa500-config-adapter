@@ -1,10 +1,8 @@
-"""Schema di migrazione reale, anonimizzato: firewall 10.2.16 (prima) -> PA-550 12.1.7 (dopo).
+"""Coppia interamente sintetica: firewall 10.2.16 (prima) -> PA-550 12.1.7 (dopo).
 
-I due file in test/schema/ vengono da una migrazione in produzione, resi anonimi con
-tools/anonimizza.py: struttura, interfacce e numeri sono quelli reali, nomi, indirizzi e testi no.
-Fra i due ci sono anche cambi infrastrutturali (porte, aggregate, HA) e modifiche fatte a mano
-dopo la migrazione (regole riordinate, una route in più): il test verifica solo ciò che dipende
-dalla migrazione di versione e dal routing.
+I due XML sono scritti da zero con indirizzi RFC 5737 e un risultato atteso scritto a mano.
+Coprono route con/senza next hop e interfaccia, spazi nei nomi, admin distance e versione IKE.
+Una route aggiuntiva simula una modifica esterna alla conversione, senza riprodurre reti reali.
 """
 import pathlib
 import re
@@ -17,7 +15,7 @@ HERE = pathlib.Path(__file__).parent
 ENGINE = (HERE.parent / 'src' / 'engine.js').read_text()
 PRIMA = (HERE / 'schema' / 'prima-10.2.xml').read_text()
 DOPO = (HERE / 'schema' / 'dopo-12.1.xml').read_text()
-AGGIUNTE_A_MANO = {'rotta_18'}   # route presenti solo dopo, create sul PA-550 dopo la migrazione
+AGGIUNTE_A_MANO = {'rotta_extra'}   # aggiunta sintetica esterna alla conversione
 
 JS = """(src) => {
   const t0 = performance.now();
