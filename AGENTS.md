@@ -4,7 +4,7 @@ Su questo progetto lavorano il proprietario e due agenti AI: **Claude** (Anthrop
 
 ## Risorse esterne
 
-**Obbligatorio per ogni agente AI e per ogni chat, comunque siano configurati.** Prima di iniziare leggi [docs/RISORSE_ESTERNE.md](docs/RISORSE_ESTERNE.md) e usa le risorse di riferimento. Per ogni richiesta registra lì, nella stessa PR o nello stesso commit, gli strumenti esterni e le repository pubbliche che hai usato, compresi quelli attivati dalla tua configurazione (istruzioni personali, memoria, skill, plugin, connettori, server MCP). Se non ne hai usati, scrivilo. Se non puoi scrivere nella repository, riporta la stessa riga nella risposta in chat.
+**Obbligatorio per ogni agente AI e per ogni chat, comunque siano configurati.** Prima di iniziare leggi [docs/RISORSE_ESTERNE.md](docs/RISORSE_ESTERNE.md) e usa le risorse di riferimento. Per ogni richiesta aggiungi un file in `docs/risorse-esterne/`, nella stessa PR o nello stesso commit, con gli strumenti esterni e le repository pubbliche che hai usato, compresi quelli attivati dalla tua configurazione (istruzioni personali, memoria, skill, plugin, connettori, server MCP). Se non ne hai usati, scrivilo. Se non puoi scrivere nella repository, riporta le stesse voci nella risposta in chat.
 
 ## Attribuzione
 
